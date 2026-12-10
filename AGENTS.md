@@ -100,6 +100,10 @@ When you add or change a node, add a flow test for it. When you touch block pars
 2. If `fabric-gateway` raises its `engines.node`, raise ours to match.
 3. `npm test` and `npm run lint` must pass. Check the flow tests on the oldest Node-RED you claim with `NODE_RED_PATH`.
 4. ESLint is still on 8 with `.eslintrc.yml`; moving to 9+ needs the flat config, so do it as its own change.
+5. TypeScript is pinned to `~5.9`: 7.x drops `baseUrl` and the implicit `node10` resolution this `tsconfig.json`
+   relies on, and `@typescript-eslint` 6 does not support it. Move it together with the ESLint upgrade.
+6. `local-env/settings.js` names an editor theme from `@node-red-contrib-themes/theme-collection`; check it still
+   exists after a major bump of that package (5.x removed `dark-scroll`).
 
 ## Releasing to npm
 

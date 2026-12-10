@@ -1,6 +1,6 @@
 {
     "name": "@siglesiasg/node-red-hyperledger-fabric-gateway",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Hyperledger Fabric 2.x nodes for node-red with latest fabric-gateway library",
     "author": {
         "name": "Secundino Iglesias",
@@ -40,23 +40,23 @@
         "@hyperledger/fabric-protos": "^0.3.0"
     },
     "devDependencies": {
-        "@node-red-contrib-themes/theme-collection": "^3.1.6",
+        "@node-red-contrib-themes/theme-collection": "^5.0.1",
         "@siglesiasg/node-red-hyperledger-fabric-gateway": "file:./",
-        "@types/node": "^22.20.7",
+        "@types/node": "^22.20.8",
         "@types/node-red": "^1.3.5",
         "@typescript-eslint/eslint-plugin": "^6.13.2",
         "@typescript-eslint/parser": "^6.13.2",
-        "cpy-cli": "^5.0.0",
+        "cpy-cli": "^7.0.0",
         "eslint": "^8.55.0",
-        "eslint-config-prettier": "^8.10.0",
+        "eslint-config-prettier": "^8.10.2",
         "mkdirp": "^3.0.1",
         "node-red": "^5.0.10",
         "node-red-node-random": "^0.4.1",
         "node-red-node-test-helper": "^0.3.6",
-        "prettier": "^3.1.0",
-        "rimraf": "^5.0.5",
+        "prettier": "^3.10.2",
+        "rimraf": "^6.1.4",
         "ts-node": "^10.9.1",
-        "tsc-watch": "^6.0.4",
+        "tsc-watch": "^7.2.1",
         "typescript": "~5.9.3"
     },
     "node-red": {
