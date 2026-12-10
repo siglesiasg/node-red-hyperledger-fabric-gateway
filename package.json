@@ -1,13 +1,13 @@
 {
     "name": "@siglesiasg/node-red-hyperledger-fabric-gateway",
-    "version": "1.0.5",
+    "version": "1.1.0",
     "description": "Hyperledger Fabric 2.x nodes for node-red with latest fabric-gateway library",
     "author": {
         "name": "Secundino Iglesias",
         "email": "secundino.iglesias@hotmail.com"
     },
     "engines": {
-        "node": ">=18.16.1"
+        "node": ">=22.12.0"
     },
     "repository": {
         "type": "git",
@@ -27,39 +27,40 @@
         "start": "npm run cpy-res && node --inspect node_modules/node-red/red.js -u ./local-env --safe",
         "clean": "rimraf dist",
         "build": "npm run clean && npm run cpy-res && tsc",
-        "cpy-res": "npm run cpy-res-config && npm run cpy-res-channel && npm run cpy-res-chaincode",
-        "cpy-res-config": "cpy ./src/nodes/config/*.html ./dist/nodes/config",
-        "cpy-res-channel": "cpy ./src/nodes/channel/*.html ./dist/nodes/channel && cpy ./src/nodes/channel/icons/* ./dist/channel/chain/icons/",
-        "cpy-res-chaincode": "cpy ./src/nodes/chaincode/*.html ./dist/nodes/chaincode && cpy ./src/nodes/chaincode/icons/* ./dist/nodes/chaincode/icons/",
+        "cpy-res": "cpy \"nodes/**/*.html\" \"nodes/**/icons/*\" ../dist/nodes --cwd=src",
         "lint": "eslint .",
-        "lint-fix": "eslint --fix ."
+        "lint-fix": "eslint --fix .",
+        "test": "npm run build && node --test --test-reporter=spec \"test/**/*.test.js\"",
+        "prepublishOnly": "npm run lint && npm test"
     },
     "dependencies": {
-        "@chriscdn/promise-semaphore": "^2.0.10",
-        "@hyperledger/fabric-gateway": "^1.7.1",
-        "@hyperledger/fabric-protos": "^0.2.2"
+        "@chriscdn/promise-semaphore": "^3.1.3",
+        "@grpc/grpc-js": "^1.14.0",
+        "@hyperledger/fabric-gateway": "^1.13.0",
+        "@hyperledger/fabric-protos": "^0.3.0"
     },
     "devDependencies": {
-        "@siglesiasg/node-red-hyperledger-fabric-gateway": "file:./",
-        "@types/node": "^18.16.1",
-        "node-red": "^3.1.15",
-        "@types/node-red": "^1.3.5",
         "@node-red-contrib-themes/theme-collection": "^3.1.6",
+        "@siglesiasg/node-red-hyperledger-fabric-gateway": "file:./",
+        "@types/node": "^22.20.7",
+        "@types/node-red": "^1.3.5",
         "@typescript-eslint/eslint-plugin": "^6.13.2",
         "@typescript-eslint/parser": "^6.13.2",
         "cpy-cli": "^5.0.0",
         "eslint": "^8.55.0",
         "eslint-config-prettier": "^8.10.0",
         "mkdirp": "^3.0.1",
+        "node-red": "^5.0.10",
         "node-red-node-random": "^0.4.1",
+        "node-red-node-test-helper": "^0.3.6",
         "prettier": "^3.1.0",
         "rimraf": "^5.0.5",
         "ts-node": "^10.9.1",
         "tsc-watch": "^6.0.4",
-        "typescript": "^5.3.3"
+        "typescript": "~5.9.3"
     },
     "node-red": {
-        "version": ">=3.0.0",
+        "version": ">=4.0.0",
         "nodes": {
             "fabric-channel": "./dist/nodes/config/fabric-channel.js",
             "fabric-contract": "./dist/nodes/config/fabric-contract.js",
@@ -75,5 +76,12 @@
             "fabric-block-info": "./dist/nodes/channel/fabric-block-info.js",
             "fabric-channel-info": "./dist/nodes/channel/fabric-channel-info.js"
         }
+    },
+    "files": [
+        "dist",
+        "readme-assets"
+    ],
+    "publishConfig": {
+        "access": "public"
     }
 }

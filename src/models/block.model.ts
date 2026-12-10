@@ -76,8 +76,10 @@ function getRWSet(rwsetProtos: NamespaceReadWriteSetProtos[]): RWSetModel[] {
       if (key.startsWith('namespaces/fields/') || key.startsWith('namespaces/metadata/')) {
         data = undefined;
         isChaincodeOperation = true;
+      } else if (writeProtos.getIsDelete()) {
+        data = undefined; // Deletes carry no value
       } else {
-        data = JSON.parse(utf8Decoder.decode(writeProtos.getValue_asU8()));
+        data = decodeValue(writeProtos.getValue_asU8());
       }
 
       rw.push({
@@ -91,4 +93,14 @@ function getRWSet(rwsetProtos: NamespaceReadWriteSetProtos[]): RWSetModel[] {
     }
   }
   return rw;
+}
+
+// World state values are usually JSON, but chaincode may store plain text.
+function decodeValue(value: Uint8Array): unknown {
+  const text = utf8Decoder.decode(value);
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
 }

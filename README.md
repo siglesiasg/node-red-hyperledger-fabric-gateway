@@ -1,6 +1,6 @@
 # Hyperledger Fabric Gateway for Node Red 
 
-A Hyperledger Fabric Gateway for Node Red 3.x implementation nodes to work with recent HLF networks v2.4 (or later)
+A Hyperledger Fabric Gateway for Node Red 4.x / 5.x implementation nodes to work with recent HLF networks v2.4 (or later)
 
 [![Donate][donation-badge]](https://www.buymeacoffee.com/siglesiasg)
 
@@ -21,7 +21,15 @@ Developers can leverage the power of the Hyperledger Fabric programming model to
 
 ### Compatibility
 
-This Nodes are based on fabric gateway and requires Fabric v2.4 (or later) with a Gateway enabled Peer. Additional compatibility information is available in the documentation:
+This Nodes are based on fabric gateway and requires Fabric v2.4 (or later) with a Gateway enabled Peer.
+
+| Requirement | Version |
+| --- | --- |
+| Node.js | 22.12 or later (required by `@hyperledger/fabric-gateway` 1.13) |
+| Node-RED | 4.x or 5.x |
+| Hyperledger Fabric | 2.4 or later, Gateway enabled peer |
+
+Additional compatibility information is available in the documentation:
 
 - https://hyperledger.github.io/fabric-gateway/
 

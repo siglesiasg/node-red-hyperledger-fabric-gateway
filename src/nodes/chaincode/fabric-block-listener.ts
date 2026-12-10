@@ -1,4 +1,4 @@
-import Semaphore from '@chriscdn/promise-semaphore';
+import { Semaphore } from '@chriscdn/promise-semaphore';
 import { Checkpointer, CloseableAsyncIterable, EventsOptions, checkpointers } from '@hyperledger/fabric-gateway';
 import { Block } from '@hyperledger/fabric-protos/lib/common';
 import { Node, NodeAPI, NodeMessageInFlow } from 'node-red';
@@ -176,7 +176,7 @@ export = (RED: NodeAPI): void => {
 
             for await (const tx of blockData.transactions) {
 
-              if (blockData.blockNumber === checkpointBlock && tx.transactionIndex <= checkpointTx) {
+              if (blockData.blockNumber === checkpointBlock && tx.transactionIndex < checkpointTx) {
                 node.trace(`Skiping already processed block ${blockData.blockNumber} - ${tx.transactionIndex}`);
                 node.status({ fill: 'yellow', shape: 'dot', text: 'Skiping already processed block (' + blockData.blockNumber + ' - ' + tx.transactionIndex + ')' });
                 continue;

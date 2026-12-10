@@ -1,5 +1,5 @@
 import { Identity } from '@hyperledger/fabric-gateway';
-import { assertDefined } from '@hyperledger/fabric-gateway/dist/gateway';
+import { assertDefined } from './fabric-functions';
 import { common, ledger, msp, peer } from '@hyperledger/fabric-protos';
 
 export interface BlockProtos {

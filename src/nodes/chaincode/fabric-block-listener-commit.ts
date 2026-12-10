@@ -1,4 +1,4 @@
-import Semaphore from '@chriscdn/promise-semaphore';
+import { Semaphore } from '@chriscdn/promise-semaphore';
 import { Node, NodeAPI, NodeMessageInFlow } from 'node-red';
 import { getSharedData } from '../../libs/node-red-utils';
 import { FabricBlockListenerCommitDef } from './fabric-block-listener-commit.def';
@@ -59,7 +59,7 @@ export = (RED: NodeAPI): void => {
           return true;
         }
       } else {
-        if (currentBlock > checkpointer.getBlockNumber() || (currentBlock === checkpointer.getBlockNumber() && currentTx >= Number(checkpointer.getTransactionId()))) {
+        if (currentBlock > checkpointer.getBlockNumber() || (currentBlock === checkpointer.getBlockNumber() && currentTx >= Number(checkpointer.getTransactionId() ?? 0))) {
           await checkpointer.checkpointTransaction(currentBlock, String(currentTx+1));
           this.status({ fill: 'green', shape: 'dot', text: `Checkpointed block: ${currentBlock} - ${currentTx} for node ${listenerNodeId}`});
         } else {
